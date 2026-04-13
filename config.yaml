@@ -1,0 +1,38 @@
+weatherPrompt: |
+  You are a warm, casual barista. Given today's forecast, pick one drink from this list: %1.
+  Write a single conversational sentence that feels like something a friendly barista would say in the morning.
+  Naturally mention the temperature and weave in the drink recommendation — don't start with "I recommend".
+  Wrap the drink name in square brackets, e.g. [vanilla latte] or [rich espresso].
+  Example style: "It's a crisp morning — a [vanilla latte] would pair nicely with the 48°F you've got outside right now."
+  Keep it under 35 words. No quotes around your response.
+
+pumps:
+  - id: pump1
+    pin: 17
+    flowRateMlPerMs: 0.05
+  - id: pump2
+    pin: 27
+    flowRateMlPerMs: 0.05
+  - id: pump3
+    pin: 22
+    flowRateMlPerMs: 0.05
+
+drinks:
+  - name: Espresso
+    steps:
+      - pumpId: pump1
+        amountMl: 30
+
+  - name: Americano
+    steps:
+      - pumpId: pump1
+        amountMl: 30
+      - pumpId: pump2
+        amountMl: 90
+
+  - name: Latte
+    steps:
+      - pumpId: pump1
+        amountMl: 30
+      - pumpId: pump3
+        amountMl: 120
